@@ -5,7 +5,7 @@ require 'rspec/core/rake_task'
 desc 'Setup everything to run tests in RubyMine'
 task :update do
   cmd = [
-    'bazel build @bundle//:bundle',
+    '… @bundle//:bundle',
     '//rb:selenium-devtools',
     '//rb:selenium-webdriver',
     '//java/src/org/openqa/selenium/grid:executable-grid'

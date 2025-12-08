@@ -73,6 +73,37 @@ module Selenium
 
           expect(active_window).to be_a(Selenium::WebDriver::BiDi::Browser::Window)
         end
+
+        it 'set window state' do
+          browser = described_class.new(bidi)
+          window = browser.window
+
+          # Test maximize
+          window.maximize
+          expect(window.state).to eq(:maximized)
+
+          # Test minimize
+          window.minimize
+          expect(window.state).to eq(:minimized)
+
+          # Test fullscreen
+          window.fullscreen
+          expect(window.state).to eq(:fullscreen)
+
+          # Test resize with normal state
+          window.resize(width: 800, height: 600)
+          expect(window.state).to eq(:normal)
+          expect(window.width).to eq(800)
+          expect(window.height).to eq(600)
+
+          # Test set_state with position
+          window.set_state(state: 'normal', width: 1024, height: 768, x: 100, y: 50)
+          expect(window.state).to eq(:normal)
+          expect(window.width).to eq(1024)
+          expect(window.height).to eq(768)
+          expect(window.x).to eq(100)
+          expect(window.y).to eq(50)
+        end
       end
     end
   end
